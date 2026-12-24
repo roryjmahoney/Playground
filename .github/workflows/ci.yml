@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check-test-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain & WASM target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+          components: rustfmt, clippy
+
+      - name: Cache Cargo registry and target
+        uses: Swatinem/rust-cache@v2
+
+      - name: Install Trunk, wasm-bindgen-cli, binaryen, and verify Stockfish assets
+        run: bash scripts/setup.sh
+
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+
+      - name: Run Clippy (native)
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Run Clippy (wasm32)
+        run: cargo clippy -p playground-web -p playground-ai-worker --target wasm32-unknown-unknown -- -D warnings
+
+      - name: Run workspace unit & integration tests
+        run: cargo test --workspace
+
+      - name: Build production /Playground/ bundle
+        run: bash scripts/build-prod.sh
+
+      - name: Verify production artifact layout
+        run: |
+          test -f dist/index.html
+          test -f dist/404.html
+          test -f dist/.nojekyll
+          test "$(ls dist/thumbnails/*.svg | wc -l)" -eq 28
+          test -f dist/workers/ai_worker_bg.wasm
+          test -f dist/stockfish/stockfish-19-lite-single.wasm
+          test -f dist/stockfish/Copying.txt
+          grep -q '/Playground/' dist/index.html
+
+      - name: Upload GitHub Pages-ready build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: playground-github-pages-dist
+          path: dist/
+          retention-days: 30

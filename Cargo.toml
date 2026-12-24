@@ -14,8 +14,6 @@ members = [
 version = "1.0.0"
 edition = "2024"
 license = "GPL-3.0-or-later"
-authors = ["roryjmahoney"]
-repository = "https://github.com/roryjmahoney/Playground"
 
 [workspace.dependencies]
 playground-core = { path = "crates/playground-core" }
@@ -31,11 +29,9 @@ js-sys = "0.3"
 web-sys = "0.3"
 leptos = { version = "0.8.23", features = ["csr"] }
 console_error_panic_hook = "0.1"
-getrandom = { version = "0.3", features = ["wasm_js"] }
 
 [profile.release]
 opt-level = "z"
 lto = true
 codegen-units = 1
 panic = "abort"
-strip = true

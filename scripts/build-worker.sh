@@ -31,7 +31,15 @@ wasm-bindgen "$WASM_IN" \
 
 if [ "$PROFILE_DIR" = "release" ] && command -v wasm-opt >/dev/null 2>&1; then
   echo "==> Optimizing ai_worker_bg.wasm with wasm-opt -Oz..."
-  wasm-opt -Oz --all-features "$OUT_DIR/ai_worker_bg.wasm" -o "$OUT_DIR/ai_worker_bg.wasm.opt"
+  wasm-opt -Oz \
+    --enable-bulk-memory \
+    --enable-bulk-memory-opt \
+    --enable-nontrapping-float-to-int \
+    --enable-sign-ext \
+    --enable-mutable-globals \
+    --enable-reference-types \
+    --enable-multivalue \
+    "$OUT_DIR/ai_worker_bg.wasm" -o "$OUT_DIR/ai_worker_bg.wasm.opt"
   mv "$OUT_DIR/ai_worker_bg.wasm.opt" "$OUT_DIR/ai_worker_bg.wasm"
 fi
 
