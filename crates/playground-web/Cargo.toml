@@ -1,0 +1,68 @@
+[package]
+name = "playground-web"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+playground-core.workspace = true
+games-arcade.workspace = true
+games-board.workspace = true
+games-puzzle.workspace = true
+games-original.workspace = true
+leptos.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+wasm-bindgen.workspace = true
+js-sys.workspace = true
+console_error_panic_hook.workspace = true
+shakmaty.workspace = true
+
+[dependencies.web-sys]
+workspace = true
+features = [
+    "AudioContext",
+    "AudioDestinationNode",
+    "AudioNode",
+    "AudioParam",
+    "Blob",
+    "BlobPropertyBag",
+    "CanvasGradient",
+    "CanvasRenderingContext2d",
+    "CssStyleDeclaration",
+    "Document",
+    "DomRect",
+    "Element",
+    "ErrorEvent",
+    "Event",
+    "EventTarget",
+    "GainNode",
+    "History",
+    "HtmlAnchorElement",
+    "HtmlCanvasElement",
+    "HtmlElement",
+    "HtmlInputElement",
+    "KeyboardEvent",
+    "Location",
+    "MessageEvent",
+    "MouseEvent",
+    "Navigator",
+    "Node",
+    "OscillatorNode",
+    "OscillatorType",
+    "Performance",
+    "PointerEvent",
+    "Response",
+    "Storage",
+    "Touch",
+    "TouchEvent",
+    "TouchList",
+    "Url",
+    "Window",
+    "Worker",
+    "WorkerOptions",
+    "WorkerType",
+    "Clipboard",
+    "HtmlTextAreaElement",
+    "MediaQueryList",
+]

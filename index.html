@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Playground — 28 fast, ad-free browser games compiled from Rust to WebAssembly, including Chess powered by Stockfish 19." />
+  <title>Playground — Precision Browser Games</title>
+  <link data-trunk rel="copy-dir" href="public/thumbnails" data-target-path="thumbnails" />
+  <link data-trunk rel="copy-dir" href="public/stockfish" data-target-path="stockfish" />
+  <link data-trunk rel="copy-dir" href="public/workers" data-target-path="workers" />
+  <link data-trunk rel="copy-dir" href="public/data" data-target-path="data" />
+  <link data-trunk rel="copy-file" href="public/favicon.svg" />
+  <link data-trunk rel="copy-file" href="public/404.html" />
+  <link data-trunk rel="copy-file" href="public/.nojekyll" />
+  <link data-trunk rel="icon" href="public/favicon.svg" type="image/svg+xml" />
+  <link data-trunk rel="css" href="styles/main.css" />
+  <link data-trunk rel="rust" href="crates/playground-web/Cargo.toml" data-wasm-opt="z" data-wasm-opt-params="--enable-bulk-memory --enable-bulk-memory-opt --enable-nontrapping-float-to-int --enable-sign-ext --enable-mutable-globals --enable-reference-types --enable-multivalue" />
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var p = params.get("p");
+      if (p) {
+        var q = params.get("q");
+        var base = window.location.pathname.replace(/\/$/, "");
+        var cleanPath = base + (p.startsWith("/") ? p : "/" + p);
+        if (q) cleanPath += "?" + q;
+        if (window.location.hash) cleanPath += window.location.hash;
+        window.history.replaceState(null, "", cleanPath);
+      }
+      try {
+        var saved = localStorage.getItem("playground.profile.v1");
+        if (saved) {
+          var parsed = JSON.parse(saved);
+          if (parsed && parsed.settings && parsed.settings.light_theme) {
+            document.documentElement.setAttribute("data-theme", "light");
+          }
+          if (parsed && parsed.settings && parsed.settings.reduced_motion) {
+            document.documentElement.setAttribute("data-reduced-motion", "true");
+          }
+        }
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body>
+  <div id="playground-root"></div>
+</body>
+</html>

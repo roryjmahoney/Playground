@@ -8,6 +8,9 @@ STOCKFISH_VERSION="19.0.2"
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 export PATH="$HOME/.cargo/bin:$PATH"
+if [ -n "${GITHUB_PATH:-}" ]; then
+  echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+fi
 
 # Ensure non-interactive shells load ~/.cargo/bin
 if [ -f "$HOME/.bashrc" ]; then
