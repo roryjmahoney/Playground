@@ -1,0 +1,27 @@
+{
+  "prose": [
+    "Good tools disappear beneath your hands. Every crisp click, predictable bounce, and clear visual cue lets players focus entirely on strategy rather than fighting the interface.",
+    "Small consistent rhythms beat occasional bursts of effort. Whether you are planning a quiet chess endgame or threading an orbital corridor, calm attention reveals patterns rushed eyes miss.",
+    "Precision comes from removing noise. Clean board geometry, restrained contrast, and honest physics turn a handful of simple rules into a game worth returning to for years.",
+    "Curiosity builds better solutions than brute force. Explore an unexpected sacrifice, test a daring mirror angle, and let each failure teach you the hidden structure of the puzzle.",
+    "Speed is a byproduct of accuracy. Focus on reading the next clause smoothly, keep your wrists relaxed on the home row, and let velocity climb naturally as errors fade away.",
+    "Great strategy games balance tension and clarity. At a glance you should see what is threatened, what is protected, and which daring move turns defense into a decisive counterattack."
+  ],
+  "code": [
+    "fn fib(n: u32) -> u64 { (0..n).fold((0, 1), |(a, b), _| (b, a + b)).0 }",
+    "pub fn clamp_dt(dt: f64) -> f64 { if dt.is_finite() { dt.clamp(0.0, 0.05) } else { 0.0 } }",
+    "let total: i32 = grid.iter().flatten().filter(|&&v| v > 0).sum();",
+    "match status { GameStatus::Playing => tick(dt), GameStatus::Paused => {}, _ => {} }",
+    "struct Vec2 { x: f64, y: f64 } impl Vec2 { fn len(&self) -> f64 { (self.x * self.x + self.y * self.y).sqrt() } }",
+    "pub fn xor_shift(mut s: u64) -> u64 { s ^= s << 13; s ^= s >> 7; s ^= s << 17; s }"
+  ],
+  "sprint_words": [
+    "signal","vector","anchor","bridge","canvas","delta","ember","filter","gamma","harbor",
+    "island","jungle","kernel","lantern","marble","nexus","orbit","prism","quartz","raster",
+    "slate","timber","umbra","vertex","window","zenith","arcade","bishop","castle","draft",
+    "engine","flight","garden","hazard","impact","jigsaw","knight","ledger","matrix","needle",
+    "option","paddle","quiver","radius","sector","target","unlock","valley","widget","cipher",
+    "beacon","chrome","dagger","falcon","gravel","hollow","indigo","jockey","keypad","linear",
+    "mosaic","narrow","offset","packet","ribbon","shield","tactic","update","voyage","wrench"
+  ]
+}

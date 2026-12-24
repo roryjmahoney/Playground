@@ -1,0 +1,11 @@
+/target
+/dist
+/artifacts
+/public/workers/ai_worker*
+node_modules/
+__pycache__/
+*.pyc
+.playwright*
+*.log
+*.tar.gz
+.DS_Store

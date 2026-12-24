@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Playground — Redirecting</title>
+  <script>
+    (function () {
+      var l = window.location;
+      var segments = l.pathname.split('/').filter(Boolean);
+      var baseSegments = 0;
+      if (segments.length > 0 && segments[0].toLowerCase() === 'playground') {
+        baseSegments = 1;
+      }
+      var basePath = l.pathname
+        .split('/')
+        .slice(0, 1 + baseSegments)
+        .join('/')
+        .replace(/\/$/, '');
+      var rest = '/' + l.pathname
+        .split('/')
+        .slice(1 + baseSegments)
+        .join('/');
+      var target = basePath + '/?p=' + encodeURIComponent(rest)
+        + (l.search ? '&q=' + encodeURIComponent(l.search.slice(1)) : '')
+        + l.hash;
+      l.replace(target);
+    })();
+  </script>
+</head>
+<body></body>
+</html>

@@ -1,0 +1,15 @@
+[build]
+target = "index.html"
+release = false
+dist = "dist"
+public_url = "/"
+
+[serve]
+addresses = ["127.0.0.1"]
+port = 8080
+open = false
+
+[[hooks]]
+stage = "pre_build"
+command = "bash"
+command_arguments = ["scripts/build-worker.sh"]
